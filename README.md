@@ -99,6 +99,8 @@ I got a duplicate IP warning for `192.168.30.1` on VLAN 30. The source MAC was `
 
 The last two digits pointed to HSRP group 0. I had left out the group number on one switch. I removed the virtual IP from group 0 and configured it under group 30. I checked both switches again and saw MLS2 as active and MLS1 as standby.
 
+The saved MLS2 config still has `standby 0 preempt` under VLAN 40, with no virtual IP for group 0. This setting is not needed and can be removed.
+
 ## Verification Commands
 
 - `show standby brief`
@@ -119,7 +121,8 @@ The last two digits pointed to HSRP group 0. I had left out the group number on 
 
 - The first hop in traceroute changed twice, but I never changed the default gateway on PC1.
 - The standby switch can take over when the active switch fails. Preemption lets the preferred switch take the role back when it returns.
-- I tested a full switch failure. Losing only the routed uplink is a separate test.
+- I tested a full switch failure using traffic between VLANs 10 and 40. Both VLANs are directly connected to each multilayer switch, so this test does not verify the OSPF path through R1 or R2.
+- I did not configure HSRP interface tracking or test losing only the routed uplink. That is a separate test.
 
 ## Tools
 
