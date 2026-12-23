@@ -12,11 +12,15 @@ spanning-tree mode pvst
 !
 interface GigabitEthernet0/0
  ip address 172.16.0.5 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
  duplex auto
  speed auto
 !
 interface GigabitEthernet0/1
  ip address 172.16.0.1 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
  duplex auto
  speed auto
 !
@@ -37,6 +41,12 @@ interface GigabitEthernet0/1/0
 interface Vlan1
  no ip address
  shutdown
+!
+router ospf 1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ network 172.16.0.0 0.0.0.3 area 0
+ network 172.16.0.4 0.0.0.3 area 0
 !
 ip classless
 !

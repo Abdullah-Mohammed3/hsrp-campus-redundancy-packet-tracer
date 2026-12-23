@@ -85,6 +85,8 @@ interface FastEthernet0/24
 interface GigabitEthernet0/1
  no switchport
  ip address 172.16.0.10 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
  duplex auto
  speed auto
 !
@@ -119,6 +121,17 @@ interface Vlan40
  standby 40 ip 192.168.40.1
  standby 40 priority 110
  standby 40 preempt
+!
+router ospf 1
+ router-id 4.4.4.4
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ network 172.16.0.8 0.0.0.3 area 0
+ network 192.168.10.0 0.0.0.63 area 0
+ network 192.168.20.0 0.0.0.31 area 0
+ network 192.168.30.0 0.0.0.15 area 0
+ network 192.168.40.0 0.0.0.7 area 0
 !
 ip classless
 !
