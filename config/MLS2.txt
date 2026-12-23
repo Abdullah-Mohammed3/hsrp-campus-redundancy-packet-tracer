@@ -1,3 +1,9 @@
+
+MLS2#show running-config 
+Building configuration...
+
+Current configuration : 2833 bytes
+!
 version 12.2(37)SE1
 no service timestamps log datetime msec
 no service timestamps debug datetime msec
@@ -5,15 +11,39 @@ no service password-encryption
 !
 hostname MLS2
 !
+!
 no profinet
+!
+!
+!
+!
 !
 ip routing
 !
+!
+!
+!
+!
 lldp run
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
 !
 spanning-tree mode rapid-pvst
 spanning-tree vlan 30,40,99 priority 24576
 spanning-tree vlan 10,20 priority 28672
+!
+!
+!
+!
+!
 !
 interface Port-channel5
  switchport trunk encapsulation dot1q
@@ -121,6 +151,7 @@ interface Vlan40
  standby 40 ip 192.168.40.1
  standby 40 priority 110
  standby 40 preempt
+ standby 0 preempt
 !
 router ospf 1
  router-id 4.4.4.4
@@ -137,6 +168,13 @@ ip classless
 !
 ip flow-export version 9
 !
+!
+!
+!
+!
+!
+!
+!
 line con 0
 !
 line aux 0
@@ -144,4 +182,10 @@ line aux 0
 line vty 0 4
  login
 !
+!
+!
+!
 end
+
+
+MLS2# 

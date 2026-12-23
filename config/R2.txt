@@ -1,3 +1,31 @@
+
+R2#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 2.2.2.2
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    172.16.0.4 0.0.0.3 area 0
+    172.16.0.8 0.0.0.3 area 0
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:02:32
+    2.2.2.2              110      00:02:32
+    3.3.3.3              110      00:02:33
+    4.4.4.4              110      00:02:36
+  Distance: (default is 110)
+
+R2#
+R2#
+R2#show run
+R2#show running-config 
+Building configuration...
+
+Current configuration : 1068 bytes
+!
 version 15.1
 no service timestamps log datetime msec
 no service timestamps debug datetime msec
@@ -5,10 +33,39 @@ no service password-encryption
 !
 hostname R2
 !
+!
+!
+!
+!
+!
+!
+!
 no ip cef
 no ipv6 cef
 !
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX15249OWF-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
 spanning-tree mode pvst
+!
+!
+!
+!
+!
 !
 interface GigabitEthernet0/0
  ip address 172.16.0.6 255.255.255.252
@@ -52,6 +109,12 @@ ip classless
 !
 ip flow-export version 9
 !
+!
+!
+!
+!
+!
+!
 line con 0
 !
 line aux 0
@@ -59,4 +122,9 @@ line aux 0
 line vty 0 4
  login
 !
+!
+!
 end
+
+
+R2#
